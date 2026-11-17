@@ -1,17 +1,15 @@
 import type { AssistantRunInfo } from "../../../app/managers/assistant-run-state-manager.js";
-import { formatAssistantRunFooter } from "../../../app/formatters/assistant-run-footer-formatter.js";
-import {
-  getDeleteCompactProgressOnFinish,
-  getShowAssistantRunFooter,
-} from "../../../app/stores/settings-store.js";
+import { getDeleteCompactProgressOnFinish } from "../../../app/stores/settings-store.js";
 import type { TelegramDestination } from "../telegram-event-delivery.js";
-import { getReplyKeyboard, type EventHandlerDeps } from "./handler-context.js";
+import type { EventHandlerDeps } from "./handler-context.js";
 
 type RunCloseDeps = EventHandlerDeps<"keyboardManager" | "pinnedMessageManager">;
 
 /**
- * Closes a foreground run in the chat: flushes its tool output, finalizes the compact
- * progress card and sends the run footer when the run produced a response.
+ * Closes a foreground run in the chat: flushes its tool output and finalizes the
+ * compact progress card. The run footer used to be sent from here as a second
+ * message; the context percentage is now appended to the answer text itself
+ * (see withContextPercent in assistant-response-handler), so nothing is sent here.
  */
 export async function closeForegroundRun(
   deps: RunCloseDeps,
@@ -21,42 +19,13 @@ export async function closeForegroundRun(
   reason: string,
 ): Promise<void> {
   const { runtime } = deps;
+  void destination;
+  void completedRun;
+
   await Promise.all([
     runtime.toolMessageBatcher.flushSession(sessionId, reason),
     runtime.toolCallStreamer.breakSession(sessionId, reason),
   ]);
 
   await runtime.compactProgressStreamer.finalize(sessionId, getDeleteCompactProgressOnFinish());
-
-  if (
-    !getShowAssistantRunFooter() ||
-    !completedRun?.hasCompletedResponse ||
-    completedRun.suppressFooter
-  ) {
-    return;
-  }
-
-  const agent = completedRun.actualAgent || completedRun.configuredAgent;
-  const providerID = completedRun.actualProviderID || completedRun.configuredProviderID;
-  const modelID = completedRun.actualModelID || completedRun.configuredModelID;
-  if (!agent || !providerID || !modelID) {
-    return;
-  }
-
-  const keyboard = getReplyKeyboard(deps);
-  await runtime.delivery.sendText(
-    destination,
-    formatAssistantRunFooter({
-      agent,
-      providerID,
-      modelID,
-      elapsedMs: Date.now() - completedRun.startedAt,
-      steps: completedRun.steps,
-      interrupted: completedRun.interrupted,
-      context: deps.pinnedMessageManager.getContextInfo(),
-    }),
-    {
-      ...(keyboard ? { reply_markup: keyboard } : {}),
-    },
-  );
 }

@@ -50,6 +50,14 @@ export function assistantRunTokensPerSecond(
   return tokens / (totalMs / 1_000);
 }
 
+export function formatAssistantRunContext(context: {
+  tokensUsed: number;
+  tokensLimit: number;
+}): string {
+  const percent = Math.round((context.tokensUsed / context.tokensLimit) * 100);
+  return `${CONTEXT_ICON} ${percent}%`;
+}
+
 export function formatAssistantRunFooter({
   agent,
   providerID,

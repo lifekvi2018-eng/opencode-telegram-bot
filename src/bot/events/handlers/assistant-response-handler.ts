@@ -1,4 +1,5 @@
 import { logger } from "../../../utils/logger.js";
+import type { AppContainer } from "../../../app/bootstrap/app-container.js";
 import {
   getDeleteCompactProgressOnFinish,
   getShowAssistantRunFooter,
@@ -9,6 +10,7 @@ import { clearPromptResponseMode, startInboxPromptRun } from "../../handlers/pro
 import { promptQueue, type QueuedPrompt } from "../../../app/managers/prompt-queue-manager.js";
 import { promptHandover } from "../../../app/managers/prompt-handover-manager.js";
 import { buildExternalUserInputNotification } from "../../../app/services/external-user-input-service.js";
+import { formatAssistantRunContext } from "../../../app/formatters/assistant-run-footer-formatter.js";
 import { getCurrentSession } from "../../../app/services/session-service.js";
 import { markSessionReplyRead } from "../../../app/services/session-reply-read-service.js";
 import { sendBotText } from "../../messages/telegram-text.js";
@@ -113,6 +115,23 @@ async function pickUpInboxPrompt(
   } catch (err) {
     logger.error("[PromptQueue] Failed to echo picked up inbox prompt:", err);
   }
+}
+
+/**
+ * Context percentage appended to the answer itself, so it never arrives as a
+ * separate message (Аня, 17.11.2026).
+ */
+function withContextPercent(text: string, deps: Pick<AppContainer, "pinnedMessageManager">): string {
+  if (!getShowAssistantRunFooter()) {
+    return text;
+  }
+
+  const context = deps.pinnedMessageManager.getContextInfo();
+  if (!context || context.tokensLimit <= 0) {
+    return text;
+  }
+
+  return `${text}\n\n${formatAssistantRunContext(context)}`;
 }
 
 async function completeThinkingStream(
@@ -497,7 +516,7 @@ export function registerAssistantResponseHandlers(deps: AssistantResponseDeps): 
           sessionId,
           messageId,
           // Text sent early, above a question or permission prompt, is not sent again.
-          messageText: prepared.text,
+          messageText: withContextPercent(prepared.text, deps),
           strictFinalPayload: hasDocumentLinks,
           afterTextAccepted: async () => {
             try {

@@ -1,4 +1,4 @@
-import type { I18nDictionary } from "./en.js";
+﻿import type { I18nDictionary } from "./en.js";
 
 export const ru: I18nDictionary = {
   "assistant.image.unavailable": "Изображение недоступно: {name}",
@@ -182,7 +182,7 @@ export const ru: I18nDictionary = {
   "settings.response_streaming.edit": "edit",
   "settings.response_streaming.draft": "draft (experimental)",
   "settings.diff_files.label": "Файлы с diff",
-  "settings.assistant_footer.label": "Футер ответа",
+  "settings.assistant_footer.label": "Процент контекста",
   "assistant.footer.interrupted": "прерван",
   "settings.queued_echo.label": "Показывать сообщение из очереди",
   "settings.main_keyboard.label": "Показывать нижнее меню",

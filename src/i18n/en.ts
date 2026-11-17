@@ -1,4 +1,4 @@
-export const en = {
+﻿export const en = {
   "assistant.image.unavailable": "Image unavailable: {name}",
   "assistant.image.unsupported": "Unsupported image format: {name}",
   "assistant.image.too_large": "Image exceeds Telegram photo limits: {name}",
@@ -182,7 +182,7 @@ export const en = {
   "settings.response_streaming.edit": "edit",
   "settings.response_streaming.draft": "draft (experimental)",
   "settings.diff_files.label": "Diff files",
-  "settings.assistant_footer.label": "Assistant footer",
+  "settings.assistant_footer.label": "Context percent",
   "assistant.footer.interrupted": "interrupted",
   "settings.queued_echo.label": "Show queued message",
   "settings.main_keyboard.label": "Show bottom menu",
