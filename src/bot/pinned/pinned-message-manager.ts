@@ -22,8 +22,6 @@ import type { FileChange, PinnedMessageState, TokensInfo } from "./pinned-messag
 import { t } from "../../i18n/index.js";
 import {
   formatContextLine,
-  formatCostLine,
-  formatModelDisplayName,
   formatUsageLimitsLine,
 } from "./pinned-message-format.js";
 import { getSessionStreamThrottleMs } from "../streaming/stream-throttle.js";
@@ -56,7 +54,7 @@ export type PinnedRenderScheduler = (render: () => Promise<void>) => Promise<voi
 const PINNED_HISTORY_MESSAGES_LIMIT = 100;
 
 export class PinnedMessageManager {
-  private goalLine: GoalLine = () => null;
+  goalLine: GoalLine = () => null;
 
   setGoalLine(read: GoalLine): void {
     this.goalLine = read;
@@ -896,30 +894,6 @@ export class PinnedMessageManager {
     }
   }
 
-  /**
-   * Make file path relative to project worktree
-   */
-  private makeRelativePath(filePath: string): string {
-    const normalized = filePath.replace(/\\/g, "/");
-    const project = getCurrentProject();
-
-    if (project?.worktree) {
-      const worktree = project.worktree.replace(/\\/g, "/");
-      if (normalized.startsWith(worktree)) {
-        // Remove worktree prefix and leading slash
-        let relative = normalized.slice(worktree.length);
-        if (relative.startsWith("/")) {
-          relative = relative.slice(1);
-        }
-        return relative || normalized;
-      }
-    }
-
-    // Fallback: just show last 3 segments if path is still absolute
-    const segments = normalized.split("/");
-    if (segments.length <= 3) return normalized;
-    return ".../" + segments.slice(-3).join("/");
-  }
 
   private areFileDiffsEqual(current: FileChange[], next: FileChange[]): boolean {
     if (current.length !== next.length) {
@@ -1017,63 +991,17 @@ export class PinnedMessageManager {
   }
 
   /**
-   * Format the pinned message text
+   * Format the pinned message text: only the allowance line (Аня, 17.11.2026).
+   * The context percentage is appended to each answer instead, so the dashboard
+   * does not repeat the session, project, model or file details.
    */
   private formatMessage(): string {
-    const currentModel = getStoredModel();
-    const modelName = formatModelDisplayName(
-      currentModel.providerID,
-      currentModel.modelID,
-      currentModel.variant,
-    );
-    const projectDisplayName = this.state.projectBranch
-      ? `${this.state.projectPath}: ${this.state.projectBranch}`
-      : this.state.projectPath;
-
-    const goalLine = this.goalLine();
     const usageLine = formatUsageLimitsLine(this.state);
-    const lines = [
-      ...(usageLine ? [usageLine] : []),
-      `${this.state.sessionTitle}`,
-      ...(goalLine ? [goalLine] : []),
-      t("pinned.line.project", { project: projectDisplayName }),
-    ];
-
-    if (this.state.projectWorktreePath) {
-      lines.push(t("pinned.line.worktree", { worktree: this.state.projectWorktreePath }));
+    if (usageLine) {
+      return usageLine;
     }
 
-    lines.push(t("pinned.line.model", { model: modelName }));
-
-    lines.push(formatContextLine(this.state.tokensUsed, this.state.tokensLimit));
-
-    if (this.state.cost !== undefined && this.state.cost !== null) {
-      lines.push(formatCostLine(this.state.cost));
-    }
-
-    if (this.state.changedFiles.length > 0) {
-      const maxFiles = 10;
-      const total = this.state.changedFiles.length;
-      const filesToShow = this.state.changedFiles.slice(0, maxFiles);
-
-      lines.push("");
-      lines.push(t("pinned.files.title", { count: total }));
-
-      for (const f of filesToShow) {
-        const relativePath = this.makeRelativePath(f.file);
-        const parts = [];
-        if (f.additions > 0) parts.push(`+${f.additions}`);
-        if (f.deletions > 0) parts.push(`-${f.deletions}`);
-        const diffStr = parts.length > 0 ? ` (${parts.join(" ")})` : "";
-        lines.push(t("pinned.files.item", { path: relativePath, diff: diffStr }));
-      }
-
-      if (total > maxFiles) {
-        lines.push(t("pinned.files.more", { count: total - maxFiles }));
-      }
-    }
-
-    return lines.join("\n");
+    return formatContextLine(this.state.tokensUsed, this.state.tokensLimit);
   }
 
   async applyPinnedDashboardEnabled(enabled: boolean): Promise<void> {
