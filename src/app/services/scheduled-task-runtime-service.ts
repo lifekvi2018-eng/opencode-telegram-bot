@@ -3,10 +3,7 @@ import { config } from "../../config.js";
 import { t } from "../../i18n/index.js";
 import { logger } from "../../utils/logger.js";
 import { safeBackgroundTask } from "../../utils/safe-background-task.js";
-import {
-  formatAssistantRunFooter,
-  type AssistantRunStep,
-} from "../formatters/assistant-run-footer-formatter.js";
+import type { AssistantRunStep } from "../formatters/assistant-run-footer-formatter.js";
 import { executeScheduledTask } from "./scheduled-task-executor-service.js";
 import { isScheduledTaskSilentResult } from "./scheduled-task-silence-service.js";
 import type { ForegroundSessionState } from "../managers/foreground-session-state-manager.js";
@@ -38,17 +35,6 @@ function normalizeTaskPrompt(prompt: string): string {
   return `${normalized.slice(0, TASK_DESCRIPTION_PREVIEW_LENGTH)}...`;
 }
 
-function calculateElapsedMs(startedAt: string, finishedAt: string): number {
-  const startedAtMs = Date.parse(startedAt);
-  const finishedAtMs = Date.parse(finishedAt);
-
-  if (Number.isNaN(startedAtMs) || Number.isNaN(finishedAtMs)) {
-    return 0;
-  }
-
-  return finishedAtMs - startedAtMs;
-}
-
 function buildSuccessDelivery(
   task: ScheduledTask,
   startedAt: string,
@@ -56,6 +42,10 @@ function buildSuccessDelivery(
   resultText: string,
   steps: readonly AssistantRunStep[] | undefined,
 ): QueuedScheduledTaskDelivery {
+  // No technical run footer for scheduled tasks (Аня, 17.11.2026).
+  void startedAt;
+  void steps;
+
   return {
     taskId: task.id,
     projectDirectory: task.projectWorktree,
@@ -67,13 +57,6 @@ function buildSuccessDelivery(
       description: normalizeTaskPrompt(task.prompt),
     }),
     resultText,
-    footerText: formatAssistantRunFooter({
-      agent: task.agent,
-      providerID: task.model.providerID,
-      modelID: task.model.modelID,
-      elapsedMs: calculateElapsedMs(startedAt, runAt),
-      ...(steps ? { steps } : {}),
-    }),
   };
 }
 
