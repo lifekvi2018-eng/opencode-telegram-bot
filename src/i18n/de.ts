@@ -432,6 +432,8 @@ export const de: I18nDictionary = {
     "⚠️ Bitte beantworte zuerst die Berechtigungsanfrage mit den Buttons oben.",
   "permission.blocked.command_not_allowed":
     "⚠️ Dieser Befehl ist erst verfügbar, wenn du die Berechtigungsanfrage beantwortet hast.",
+  "permission.deploy.header": "🚀 Publishing to GitHub",
+  "permission.deploy.body": "Publish the changes to the site?",
   "permission.header": "{emoji} Berechtigungsanfrage: {name}\n\n",
   "permission.grouped_count": "\n⚠️ {count} identische Anfragen ausstehend – deine Antwort gilt für alle.\n",
   "permission.button.allow": "✅ Einmal erlauben",
@@ -503,6 +505,8 @@ export const de: I18nDictionary = {
   "pinned.attach.status.idle": "aktiv, idle",
   "pinned.attach.status.busy": "aktiv, busy",
   "pinned.line.context": "Kontext: {used} / {limit} ({percent}%)",
+  "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
+  "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "Kosten: {cost} ausgegeben",
   "subagent.header": "Subagent {agent}: {description}",
   "subagent.line.status": "Status: {status}",

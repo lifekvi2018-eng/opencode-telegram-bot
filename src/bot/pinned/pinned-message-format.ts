@@ -43,3 +43,48 @@ export function formatContextLine(tokensUsed: number, tokensLimit?: number | nul
 export function formatCostLine(cost: number): string {
   return t("pinned.line.cost", { cost: `$${cost.toFixed(2)}` });
 }
+
+/** "2ч 43м" / "5д 7ч" left until a limit window resets. */
+export function formatResetLeft(resetsAt: number, now: number = Date.now()): string {
+  const minutes = Math.max(0, Math.round((resetsAt - now) / 60_000));
+  if (minutes < 60) {
+    return `${minutes}м`;
+  }
+
+  const hours = Math.floor(minutes / 60);
+  if (hours < 48) {
+    const restMinutes = minutes % 60;
+    return restMinutes > 0 ? `${hours}ч ${restMinutes}м` : `${hours}ч`;
+  }
+
+  const days = Math.floor(hours / 24);
+  const restHours = hours % 24;
+  return restHours > 0 ? `${days}д ${restHours}ч` : `${days}д`;
+}
+
+export function formatUsageLimitLines(
+  state: {
+    usageRolling?: { percent: number; resetsAt: number } | undefined;
+    usageWeekly?: { percent: number; resetsAt: number } | undefined;
+  },
+  now: number = Date.now(),
+): string[] {
+  const lines: string[] = [];
+  if (state.usageRolling) {
+    lines.push(
+      t("pinned.line.limit_rolling", {
+        percent: state.usageRolling.percent,
+        left: formatResetLeft(state.usageRolling.resetsAt, now),
+      }),
+    );
+  }
+  if (state.usageWeekly) {
+    lines.push(
+      t("pinned.line.limit_weekly", {
+        percent: state.usageWeekly.percent,
+        left: formatResetLeft(state.usageWeekly.resetsAt, now),
+      }),
+    );
+  }
+  return lines;
+}

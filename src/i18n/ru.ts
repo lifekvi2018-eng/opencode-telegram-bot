@@ -423,6 +423,8 @@ export const ru: I18nDictionary = {
   "permission.blocked.expected_reply": "⚠️ Сначала ответьте на запрос разрешения кнопками выше.",
   "permission.blocked.command_not_allowed":
     "⚠️ Эта команда недоступна, пока вы не ответите на запрос разрешения.",
+  "permission.deploy.header": "🚀 Выкладка на GitHub",
+  "permission.deploy.body": "Выложить изменения на сайт?",
   "permission.header": "{emoji} Запрос разрешения: {name}\n\n",
   "permission.grouped_count": "\n⚠️ Ожидают {count} одинаковых запроса — ваш ответ применится ко всем.\n",
   "permission.button.allow": "✅ Разрешить один раз",
@@ -492,6 +494,8 @@ export const ru: I18nDictionary = {
   "pinned.attach.status.idle": "активен, idle",
   "pinned.attach.status.busy": "активен, busy",
   "pinned.line.context": "Контекст: {used} / {limit} ({percent}%)",
+  "pinned.line.limit_rolling": "⏳ 5 часов: {percent}% · сброс через {left}",
+  "pinned.line.limit_weekly": "📅 Неделя: {percent}% · сброс через {left}",
   "pinned.line.cost": "Стоимость: {cost} потрачено",
   "subagent.header": "Сабагент {agent}: {description}",
   "subagent.line.status": "Статус: {status}",

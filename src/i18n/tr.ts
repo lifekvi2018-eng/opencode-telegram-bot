@@ -413,6 +413,8 @@ export const tr: I18nDictionary = {
     "⚠️ Lütfen önce yukarıdaki düğmelerle izin isteğini yanıtlayın.",
   "permission.blocked.command_not_allowed":
     "⚠️ İzin isteğini yanıtlayana kadar bu komut kullanılamaz.",
+  "permission.deploy.header": "🚀 Publishing to GitHub",
+  "permission.deploy.body": "Publish the changes to the site?",
   "permission.header": "{emoji} İzin isteği: {name}\n\n",
   "permission.grouped_count": "\n⚠️ {count} özdeş istek bekliyor — yanıtınız hepsine uygulanır.\n",
   "permission.button.allow": "✅ Bir kez izin ver",
@@ -484,6 +486,8 @@ export const tr: I18nDictionary = {
   "pinned.attach.status.idle": "etkin, boşta",
   "pinned.attach.status.busy": "etkin, meşgul",
   "pinned.line.context": "Bağlam: {used} / {limit} ({percent}%)",
+  "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
+  "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "Maliyet: {cost} harcandı",
   "subagent.header": "Alt ajan {agent}: {description}",
   "subagent.line.status": "Durum: {status}",

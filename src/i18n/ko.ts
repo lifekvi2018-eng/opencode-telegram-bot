@@ -422,6 +422,8 @@ export const ko: I18nDictionary = {
     "⚠️ 먼저 위의 버튼으로 권한 요청에 답해 주세요.",
   "permission.blocked.command_not_allowed":
     "⚠️ 권한 요청에 답하기 전까지는 이 명령어를 사용할 수 없습니다.",
+  "permission.deploy.header": "🚀 Publishing to GitHub",
+  "permission.deploy.body": "Publish the changes to the site?",
   "permission.header": "{emoji} 권한 요청: {name}\n\n",
   "permission.grouped_count": "\n⚠️ 동일한 요청 {count}건이 대기 중입니다 — 답변은 모든 요청에 적용됩니다.\n",
   "permission.button.allow": "✅ 한 번 허용",
@@ -491,6 +493,8 @@ export const ko: I18nDictionary = {
   "pinned.attach.status.idle": "활성, 대기 중",
   "pinned.attach.status.busy": "활성, 작업 중",
   "pinned.line.context": "컨텍스트: {used} / {limit} ({percent}%)",
+  "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
+  "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "비용: {cost} 사용",
   "subagent.header": "서브에이전트 {agent}: {description}",
   "subagent.line.status": "상태: {status}",

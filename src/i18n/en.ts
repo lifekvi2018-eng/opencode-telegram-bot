@@ -420,6 +420,8 @@
     "⚠️ Please answer the permission request first using the buttons above.",
   "permission.blocked.command_not_allowed":
     "⚠️ This command is not available until you answer the permission request.",
+  "permission.deploy.header": "🚀 Publishing to GitHub",
+  "permission.deploy.body": "Publish the changes to the site?",
   "permission.header": "{emoji} Permission request: {name}\n\n",
   "permission.grouped_count": "\n⚠️ {count} identical requests pending — your answer applies to all of them.\n",
   "permission.button.allow": "✅ Allow once",
@@ -489,6 +491,8 @@
   "pinned.attach.status.idle": "active, idle",
   "pinned.attach.status.busy": "active, busy",
   "pinned.line.context": "Context: {used} / {limit} ({percent}%)",
+  "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
+  "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "Cost: {cost} spent",
   "pinned.line.goal": "◎ Goal: {status} — {objective}",
   "goal.none": "No goal is set.\n\nUse /goal, then send the objective in the next message.",

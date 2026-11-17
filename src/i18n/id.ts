@@ -412,6 +412,8 @@ export const id: I18nDictionary = {
   "permission.blocked.expected_reply": "⚠️ Jawab dulu permintaan izin menggunakan tombol di atas.",
   "permission.blocked.command_not_allowed":
     "⚠️ Perintah ini tidak tersedia sampai permintaan izin dijawab.",
+  "permission.deploy.header": "🚀 Publishing to GitHub",
+  "permission.deploy.body": "Publish the changes to the site?",
   "permission.header": "{emoji} Permintaan izin: {name}\n\n",
   "permission.grouped_count":
     "\n⚠️ {count} permintaan identik sedang menunggu — jawabanmu berlaku untuk semuanya.\n",
@@ -484,6 +486,8 @@ export const id: I18nDictionary = {
   "pinned.attach.status.idle": "aktif, menganggur",
   "pinned.attach.status.busy": "aktif, sibuk",
   "pinned.line.context": "Konteks: {used} / {limit} ({percent}%)",
+  "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
+  "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "Biaya terpakai: {cost}",
   "subagent.header": "Subagent {agent}: {description}",
   "subagent.line.status": "Status: {status}",

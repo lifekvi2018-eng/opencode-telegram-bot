@@ -109,3 +109,41 @@ export async function probeOpencodeServer(
 export async function findRegisteredOpencodeServer(): Promise<RegisteredV2Server | null> {
   return findRegisteredV2Server();
 }
+
+export interface UsageLimitWindow {
+  percent: number;
+  limited: boolean;
+  resetsAt: number;
+}
+
+export interface UsageLimits {
+  rolling?: UsageLimitWindow;
+  weekly?: UsageLimitWindow;
+  monthly?: UsageLimitWindow;
+}
+
+const USAGE_LIMITS_ROUTE = "api/experimental/usage/limits";
+
+/**
+ * OpenCode Go allowance windows (5-hour rolling, weekly, monthly) read from the local
+ * server: the same numbers the desktop app shows. Returns null when the server does not
+ * expose them (older builds) or the request fails.
+ */
+export async function fetchUsageLimits(): Promise<UsageLimits | null> {
+  const server = getActiveOpencodeServer();
+  const baseUrl = server.url.endsWith("/") ? server.url : `${server.url}/`;
+  try {
+    const headers = authHeaders(server);
+    const response = await fetch(new URL(USAGE_LIMITS_ROUTE, baseUrl), {
+      ...(headers ? { headers } : {}),
+      signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      return null;
+    }
+    const body = (await response.json()) as { data?: { go?: UsageLimits } };
+    return body?.data?.go ?? null;
+  } catch {
+    return null;
+  }
+}

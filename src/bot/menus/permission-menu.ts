@@ -280,18 +280,32 @@ function formatOutcomeLine(outcome: PermissionOutcome): string {
  * Format permission request text, optionally closed by a status line. Patterns are cut
  * when the whole text would not fit into one Telegram message.
  */
+function isDeployRequest(request: PermissionRequest): boolean {
+  return (
+    request.permission === "shell" &&
+    request.patterns.some((pattern) => pattern.includes("vylozhit.sh"))
+  );
+}
+
 function formatPermissionText(
   request: PermissionRequest,
   groupedCount: number = 1,
   statusLine?: string,
 ): string {
+  const status = statusLine ? `\n${statusLine}` : "";
+
+  // A publish script reads as one plain question instead of a raw shell command
+  // (Аня, 17.11.2026).
+  if (isDeployRequest(request)) {
+    return `${t("permission.deploy.header")}\n\n${t("permission.deploy.body")}${status}`;
+  }
+
   const emoji = PERMISSION_EMOJIS[request.permission] || "🔐";
   const nameKey = PERMISSION_NAME_KEYS[request.permission];
   const name = nameKey ? t(nameKey) : request.permission;
 
   const header = t("permission.header", { emoji, name });
   const grouped = groupedCount > 1 ? t("permission.grouped_count", { count: groupedCount }) : "";
-  const status = statusLine ? `\n${statusLine}` : "";
 
   // Show patterns (commands/files)
   let budget = TELEGRAM_MESSAGE_LIMIT - header.length - grouped.length - status.length;

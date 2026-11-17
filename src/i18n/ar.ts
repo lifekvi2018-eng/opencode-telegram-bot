@@ -403,6 +403,8 @@ export const ar: I18nDictionary = {
   "permission.blocked.expected_reply": "⚠️ أجب عن طلب الصلاحية أولًا باستخدام الأزرار أعلاه.",
   "permission.blocked.command_not_allowed":
     "⚠️ لا يمكن استخدام هذا الأمر قبل الرد على طلب الصلاحية.",
+  "permission.deploy.header": "🚀 Publishing to GitHub",
+  "permission.deploy.body": "Publish the changes to the site?",
   "permission.header": "{emoji} طلب صلاحية: {name}\n\n",
   "permission.grouped_count": "\n⚠️ يوجد {count} طلبات متطابقة قيد الانتظار — سيُطبَّق ردك عليها جميعًا.\n",
   "permission.button.allow": "✅ سماح لمرة واحدة",
@@ -472,6 +474,8 @@ export const ar: I18nDictionary = {
   "pinned.attach.status.idle": "نشط، خامل",
   "pinned.attach.status.busy": "نشط، مشغول",
   "pinned.line.context": "السياق: {used} / {limit} ({percent}%)",
+  "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
+  "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "التكلفة: تم إنفاق {cost}",
   "subagent.header": "وكيل فرعي {agent}: {description}",
   "subagent.line.status": "الحالة: {status}",

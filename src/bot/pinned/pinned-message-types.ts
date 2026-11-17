@@ -31,4 +31,7 @@ export interface PinnedMessageState {
   lastUpdated: number;
   changedFiles: FileChange[];
   cost?: number;
+  /** OpenCode Go allowance windows, when the server reports them. */
+  usageRolling?: { percent: number; resetsAt: number } | undefined;
+  usageWeekly?: { percent: number; resetsAt: number } | undefined;
 }

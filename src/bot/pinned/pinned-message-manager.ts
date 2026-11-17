@@ -1,6 +1,6 @@
 import type { Api } from "grammy";
 import { logger } from "../../utils/logger.js";
-import { opencodeClient } from "../../opencode/client.js";
+import { opencodeClient, fetchUsageLimits } from "../../opencode/client.js";
 import { getGitWorktreeContext } from "../../app/services/worktree-service.js";
 import { getCurrentSession } from "../../app/services/session-service.js";
 import {
@@ -24,6 +24,7 @@ import {
   formatContextLine,
   formatCostLine,
   formatModelDisplayName,
+  formatUsageLimitLines,
 } from "./pinned-message-format.js";
 import { getSessionStreamThrottleMs } from "../streaming/stream-throttle.js";
 
@@ -548,6 +549,8 @@ export class PinnedMessageManager {
         await this.fetchContextLimit();
       }
 
+      await this.refreshUsageLimits();
+
       // Also fetch latest session title (it may have changed after first message)
       await this.refreshSessionTitle();
 
@@ -941,6 +944,23 @@ export class PinnedMessageManager {
   }
 
   /**
+   * OpenCode Go allowance windows (5-hour and weekly), the same numbers the desktop app shows.
+   */
+  private async refreshUsageLimits(): Promise<void> {
+    const limits = await fetchUsageLimits();
+    if (!limits) {
+      return;
+    }
+
+    this.state.usageRolling = limits.rolling
+      ? { percent: limits.rolling.percent, resetsAt: limits.rolling.resetsAt }
+      : undefined;
+    this.state.usageWeekly = limits.weekly
+      ? { percent: limits.weekly.percent, resetsAt: limits.weekly.resetsAt }
+      : undefined;
+  }
+
+  /**
    * Fetch context limit from current model configuration
    */
   private async fetchContextLimit(): Promise<void> {
@@ -1024,6 +1044,8 @@ export class PinnedMessageManager {
     lines.push(t("pinned.line.model", { model: modelName }));
 
     lines.push(formatContextLine(this.state.tokensUsed, this.state.tokensLimit));
+
+    lines.push(...formatUsageLimitLines(this.state));
 
     if (this.state.cost !== undefined && this.state.cost !== null) {
       lines.push(formatCostLine(this.state.cost));
