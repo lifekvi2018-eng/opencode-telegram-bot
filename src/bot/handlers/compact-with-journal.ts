@@ -19,7 +19,7 @@ const JOURNAL_PROMPT = [
 
 export type CompactCommandDeps = Pick<
   AppContainer,
-  "foregroundSessionState" | "attachManager"
+  "foregroundSessionState" | "attachManager" | "externalUserInputSuppressionManager"
 >;
 
 /**
@@ -42,6 +42,8 @@ export async function compactCommand(ctx: Context, deps: CompactCommandDeps): Pr
   await ctx.reply(t("compact.command.journaling"));
 
   pendingCompactSessions.set(session.id, Date.now());
+  // Our own prompt is not "external input": keep the echo notice out of the chat.
+  deps.externalUserInputSuppressionManager.register(session.id, JOURNAL_PROMPT);
 
   const { error } = await opencodeClient.session.prompt({
     sessionID: session.id,
