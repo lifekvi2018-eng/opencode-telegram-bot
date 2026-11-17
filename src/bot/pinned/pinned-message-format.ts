@@ -62,13 +62,14 @@ export function formatResetLeft(resetsAt: number, now: number = Date.now()): str
   return restHours > 0 ? `${days}д ${restHours}ч` : `${days}д`;
 }
 
-const LIMIT_BAR_BLOCKS = 7;
+const LIMIT_BAR_BLOCKS = 5;
 const LIMIT_BAR_FULL = "🟩";
 const LIMIT_BAR_EMPTY = "⬜";
 
 function formatLimitBar(percent: number): string {
   const clamped = Math.max(0, Math.min(100, percent));
-  const filled = Math.round((clamped / 100) * LIMIT_BAR_BLOCKS);
+  // Round up so any usage lights the first block: 1% already shows one of five.
+  const filled = clamped > 0 ? Math.ceil((clamped / 100) * LIMIT_BAR_BLOCKS) : 0;
   return LIMIT_BAR_FULL.repeat(filled) + LIMIT_BAR_EMPTY.repeat(LIMIT_BAR_BLOCKS - filled);
 }
 
