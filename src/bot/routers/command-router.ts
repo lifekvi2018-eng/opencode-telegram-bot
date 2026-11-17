@@ -25,6 +25,10 @@ import { mcpsCommand } from "../commands/mcp-catalog-command.js";
 import { startCommand } from "../commands/start-command.js";
 import { helpCommand } from "../commands/help-command.js";
 import { statusCommand } from "../commands/status-command.js";
+import { showAgentSelectionMenu } from "../menus/agent-selection-menu.js";
+import { showModelSelectionMenu } from "../menus/model-selection-menu.js";
+import { showVariantSelectionMenu } from "../menus/variant-selection-menu.js";
+import { handleContextButtonPress } from "../menus/context-control-menu.js";
 import { BOT_COMMANDS } from "../commands/definitions.js";
 import { isKnownCommand } from "./command-utils.js";
 import { logger } from "../../utils/logger.js";
@@ -90,6 +94,11 @@ export function registerCommandRouter(bot: Bot<Context>, deps: CommandRouterDeps
   bot.command("help", helpCommand);
   bot.command("status", (ctx) => statusCommand(ctx, container));
   bot.command("settings", (ctx) => settingsCommand(ctx, container));
+  // Same menus the hidden bottom keyboard used to open by its button labels.
+  bot.command("agent", (ctx) => showAgentSelectionMenu(ctx, container));
+  bot.command("model", (ctx) => showModelSelectionMenu(ctx, container));
+  bot.command("variant", (ctx) => showVariantSelectionMenu(ctx, container));
+  bot.command("context", (ctx) => handleContextButtonPress(ctx, container));
   bot.command("opencode_start", (ctx) => opencodeStartCommand(ctx, container));
   bot.command("opencode_stop", (ctx) => opencodeStopCommand(ctx, container));
   if (isKnownCommand("reload")) {
