@@ -494,7 +494,7 @@ export const ru: I18nDictionary = {
   "pinned.attach.status.idle": "активен, idle",
   "pinned.attach.status.busy": "активен, busy",
   "pinned.line.context": "Контекст: {used} / {limit} ({percent}%)",
-  "pinned.line.limits": "5ч {bar} {percent}% · через {left} · неделя {week}%",
+  "pinned.line.limits": "5ч {bar} {percent}% · {left} · нед. {week}%",
   "pinned.line.limit_rolling": "⏳ 5 часов: {percent}% · сброс через {left}",
   "pinned.line.limit_weekly": "📅 Неделя: {percent}% · сброс через {left}",
   "pinned.line.cost": "Стоимость: {cost} потрачено",
