@@ -68,8 +68,8 @@ const LIMIT_BAR_EMPTY = "⬜";
 
 function formatLimitBar(percent: number): string {
   const clamped = Math.max(0, Math.min(100, percent));
-  // Round up so any usage lights the first block: 1% already shows one of five.
-  const filled = clamped > 0 ? Math.ceil((clamped / 100) * LIMIT_BAR_BLOCKS) : 0;
+  // Strict: one block is 20%, so a block lights only when that 20% is used.
+  const filled = Math.floor(clamped / (100 / LIMIT_BAR_BLOCKS));
   return LIMIT_BAR_FULL.repeat(filled) + LIMIT_BAR_EMPTY.repeat(LIMIT_BAR_BLOCKS - filled);
 }
 
