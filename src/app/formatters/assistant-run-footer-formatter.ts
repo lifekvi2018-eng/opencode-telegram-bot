@@ -18,10 +18,13 @@ interface AssistantRunFooterParams {
   elapsedMs: number;
   steps?: readonly AssistantRunStep[];
   interrupted?: boolean;
+  /** Session context usage, shown as a percentage of the model's window. */
+  context?: { tokensUsed: number; tokensLimit: number } | null;
 }
 
 const SPEED_ICON = "⚡";
 const INTERRUPTED_ICON = "⏹";
+const CONTEXT_ICON = "📊";
 
 /**
  * Output and reasoning tokens per second across the run's steps, or undefined until
@@ -54,6 +57,7 @@ export function formatAssistantRunFooter({
   elapsedMs,
   steps,
   interrupted,
+  context,
 }: AssistantRunFooterParams): string {
   const parts = [
     getAgentDisplayName(agent),
@@ -66,6 +70,10 @@ export function formatAssistantRunFooter({
   }
   if (interrupted) {
     parts.push(`${INTERRUPTED_ICON} ${t("assistant.footer.interrupted")}`);
+  }
+  if (context && context.tokensLimit > 0) {
+    const percent = Math.round((context.tokensUsed / context.tokensLimit) * 100);
+    parts.push(`${CONTEXT_ICON} ${percent}%`);
   }
   return parts.join(" · ");
 }

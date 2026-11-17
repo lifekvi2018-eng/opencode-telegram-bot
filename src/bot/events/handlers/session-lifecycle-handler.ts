@@ -23,6 +23,7 @@ type SessionLifecycleDeps = EventHandlerDeps<
   | "foregroundSessionState"
   | "goalService"
   | "keyboardManager"
+  | "pinnedMessageManager"
   | "scheduledTaskRuntime"
   | "summaryAggregator"
 >;

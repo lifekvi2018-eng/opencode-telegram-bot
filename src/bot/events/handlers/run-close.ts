@@ -7,7 +7,7 @@ import {
 import type { TelegramDestination } from "../telegram-event-delivery.js";
 import { getReplyKeyboard, type EventHandlerDeps } from "./handler-context.js";
 
-type RunCloseDeps = EventHandlerDeps<"keyboardManager">;
+type RunCloseDeps = EventHandlerDeps<"keyboardManager" | "pinnedMessageManager">;
 
 /**
  * Closes a foreground run in the chat: flushes its tool output, finalizes the compact
@@ -53,6 +53,7 @@ export async function closeForegroundRun(
       elapsedMs: Date.now() - completedRun.startedAt,
       steps: completedRun.steps,
       interrupted: completedRun.interrupted,
+      context: deps.pinnedMessageManager.getContextInfo(),
     }),
     {
       ...(keyboard ? { reply_markup: keyboard } : {}),
