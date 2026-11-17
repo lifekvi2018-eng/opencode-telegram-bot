@@ -32,6 +32,7 @@ const COMMAND_DEFINITIONS: BotCommandI18nDefinition[] = [
   { command: "recent", descriptionKey: "cmd.description.recent" },
   { command: "messages", descriptionKey: "cmd.description.messages" },
   { command: "settings", descriptionKey: "cmd.description.settings" },
+  { command: "compact", descriptionKey: "cmd.description.compact" },
   { command: "agent", descriptionKey: "cmd.description.agent" },
   { command: "model", descriptionKey: "cmd.description.model" },
   { command: "variant", descriptionKey: "cmd.description.variant" },

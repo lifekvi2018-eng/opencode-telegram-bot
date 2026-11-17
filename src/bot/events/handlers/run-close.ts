@@ -1,7 +1,13 @@
 import type { AssistantRunInfo } from "../../../app/managers/assistant-run-state-manager.js";
+import { getStoredModel } from "../../../app/services/model-selection-service.js";
 import { getDeleteCompactProgressOnFinish } from "../../../app/stores/settings-store.js";
+import { getCurrentSession } from "../../../app/services/session-service.js";
+import { opencodeClient } from "../../../opencode/client.js";
+import { t } from "../../../i18n/index.js";
+import { logger } from "../../../utils/logger.js";
 import type { TelegramDestination } from "../telegram-event-delivery.js";
 import type { EventHandlerDeps } from "./handler-context.js";
+import { consumePendingCompact } from "../../handlers/compact-with-journal.js";
 
 type RunCloseDeps = EventHandlerDeps<"keyboardManager" | "pinnedMessageManager">;
 
@@ -19,7 +25,6 @@ export async function closeForegroundRun(
   reason: string,
 ): Promise<void> {
   const { runtime } = deps;
-  void destination;
   void completedRun;
 
   await Promise.all([
@@ -28,4 +33,37 @@ export async function closeForegroundRun(
   ]);
 
   await runtime.compactProgressStreamer.finalize(sessionId, getDeleteCompactProgressOnFinish());
+
+  // `/compact`: the journal step has just finished, so the context can be compacted now.
+  if (consumePendingCompact(sessionId)) {
+    await compactAfterJournal(runtime, sessionId, destination);
+  }
+}
+
+async function compactAfterJournal(
+  runtime: RunCloseDeps["runtime"],
+  sessionId: string,
+  destination: TelegramDestination,
+): Promise<void> {
+  const session = getCurrentSession();
+  if (!session || session.id !== sessionId) {
+    return;
+  }
+
+  const model = getStoredModel();
+  const { error } = await opencodeClient.session.summarize({
+    sessionID: sessionId,
+    directory: session.directory,
+    providerID: model.providerID,
+    modelID: model.modelID,
+  });
+
+  if (error) {
+    logger.error("[Compact] Summarize failed after the journal step:", error);
+    await runtime.delivery.sendText(destination, t("compact.command.compact_failed"));
+    return;
+  }
+
+  logger.info(`[Compact] Session compacted after the journal step: ${sessionId}`);
+  await runtime.delivery.sendText(destination, t("compact.command.done"));
 }

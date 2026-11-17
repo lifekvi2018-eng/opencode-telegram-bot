@@ -25,6 +25,7 @@ import { mcpsCommand } from "../commands/mcp-catalog-command.js";
 import { startCommand } from "../commands/start-command.js";
 import { helpCommand } from "../commands/help-command.js";
 import { statusCommand } from "../commands/status-command.js";
+import { compactCommand } from "../handlers/compact-with-journal.js";
 import { showAgentSelectionMenu } from "../menus/agent-selection-menu.js";
 import { showModelSelectionMenu } from "../menus/model-selection-menu.js";
 import { showVariantSelectionMenu } from "../menus/variant-selection-menu.js";
@@ -94,6 +95,7 @@ export function registerCommandRouter(bot: Bot<Context>, deps: CommandRouterDeps
   bot.command("help", helpCommand);
   bot.command("status", (ctx) => statusCommand(ctx, container));
   bot.command("settings", (ctx) => settingsCommand(ctx, container));
+  bot.command("compact", (ctx) => compactCommand(ctx, container));
   // Same menus the hidden bottom keyboard used to open by its button labels.
   bot.command("agent", (ctx) => showAgentSelectionMenu(ctx, container));
   bot.command("model", (ctx) => showModelSelectionMenu(ctx, container));
