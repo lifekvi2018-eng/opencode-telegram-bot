@@ -196,6 +196,7 @@ export const de: I18nDictionary = {
   "settings.diff_files.label": "Diff-Dateien",
   "settings.assistant_footer.label": "Antwort-Footer",
   "assistant.footer.interrupted": "interrupted",
+  "settings.queued_echo.label": "Show queued message",
   "settings.main_keyboard.label": "Show bottom menu",
   "settings.pin_session_dashboard.label": "Sitzungsdashboard anheften",
   "settings.background_notifications.label": "Benachrichtigungen aus anderen Sitzungen",

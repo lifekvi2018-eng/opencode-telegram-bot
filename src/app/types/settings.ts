@@ -48,6 +48,7 @@ export interface Settings {
   showAssistantRunFooter?: boolean | undefined;
   pinnedDashboardEnabled?: boolean | undefined;
   showMainKeyboard?: boolean | undefined;
+  showQueuedPromptEcho?: boolean | undefined;
   showBackgroundSessionNotifications?: boolean | undefined;
   responseStreamingMode?: ResponseStreamingMode | undefined;
   sendDiffFileAttachments?: boolean | undefined;

@@ -2,6 +2,7 @@ import { logger } from "../../../utils/logger.js";
 import {
   getDeleteCompactProgressOnFinish,
   getShowAssistantRunFooter,
+  getShowQueuedPromptEcho,
   getShowThinkingContent,
 } from "../../../app/stores/settings-store.js";
 import { clearPromptResponseMode, startInboxPromptRun } from "../../handlers/prompt.js";
@@ -92,7 +93,9 @@ async function pickUpInboxPrompt(
     logger.error("[PromptQueue] Failed to switch runs on inbox pickup:", err);
   }
 
-  const notification = buildExternalUserInputNotification(item.displayText);
+  const notification = getShowQueuedPromptEcho()
+    ? buildExternalUserInputNotification(item.displayText)
+    : null;
   if (!notification) {
     return;
   }

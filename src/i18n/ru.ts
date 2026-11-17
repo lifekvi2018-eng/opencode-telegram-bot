@@ -180,6 +180,7 @@ export const ru: I18nDictionary = {
   "settings.diff_files.label": "Файлы с diff",
   "settings.assistant_footer.label": "Футер ответа",
   "assistant.footer.interrupted": "прерван",
+  "settings.queued_echo.label": "Показывать сообщение из очереди",
   "settings.main_keyboard.label": "Показывать нижнее меню",
   "settings.pin_session_dashboard.label": "Закреплять дашборд сессии",
   "settings.background_notifications.label": "Уведомления из других сессий",

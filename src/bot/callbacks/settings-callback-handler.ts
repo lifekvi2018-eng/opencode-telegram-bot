@@ -9,6 +9,7 @@ import {
   getSendDiffFileAttachments,
   getPinnedDashboardEnabled,
   getShowMainKeyboard,
+  getShowQueuedPromptEcho,
   getShowAssistantRunFooter,
   getShowBackgroundSessionNotifications,
   getShowThinkingContent,
@@ -17,6 +18,7 @@ import {
   setDeleteCompactProgressOnFinish,
   setPinnedDashboardEnabled,
   setShowMainKeyboard,
+  setShowQueuedPromptEcho,
   setPromptQueueMode,
   setShowBackgroundSessionNotifications,
   setResponseStreamingMode,
@@ -42,6 +44,7 @@ import {
   SETTINGS_DELETE_PROGRESS_ON_FINISH_CALLBACK,
   SETTINGS_DIFF_FILES_CALLBACK,
   SETTINGS_MAIN_KEYBOARD_CALLBACK,
+  SETTINGS_QUEUED_ECHO_CALLBACK,
   SETTINGS_PIN_SESSION_DASHBOARD_CALLBACK,
   SETTINGS_PROMPT_QUEUE_CALLBACK,
   SETTINGS_RESPONSE_STREAMING_CALLBACK,
@@ -196,6 +199,16 @@ export async function handleSettingsCallback(
           task: () => deps.pinnedMessageManager.refreshSessionValues(),
         });
       }
+      const { text, keyboard } = buildSettingsMenuView();
+      await ctx.answerCallbackQuery({ text: t("settings.saved") });
+      await ctx.editMessageText(text, {
+        reply_markup: appendInlineMenuCancelButton(keyboard, "settings"),
+      });
+      return true;
+    }
+
+    if (callbackData === SETTINGS_QUEUED_ECHO_CALLBACK) {
+      setShowQueuedPromptEcho(!getShowQueuedPromptEcho());
       const { text, keyboard } = buildSettingsMenuView();
       await ctx.answerCallbackQuery({ text: t("settings.saved") });
       await ctx.editMessageText(text, {

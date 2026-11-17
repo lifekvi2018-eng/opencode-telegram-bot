@@ -255,6 +255,19 @@ export function setShowMainKeyboard(enabled: boolean): void {
   void writeSettingsFile(currentSettings);
 }
 
+/**
+ * Echo a queued user message back into the chat when the queue picks it up.
+ * Off by default: the message is already in the chat, the echo only repeats it.
+ */
+export function getShowQueuedPromptEcho(): boolean {
+  return currentSettings.showQueuedPromptEcho ?? false;
+}
+
+export function setShowQueuedPromptEcho(enabled: boolean): void {
+  currentSettings.showQueuedPromptEcho = enabled;
+  void writeSettingsFile(currentSettings);
+}
+
 export function getShowBackgroundSessionNotifications(): boolean {
   return currentSettings.showBackgroundSessionNotifications ?? true;
 }
@@ -433,6 +446,7 @@ function applyInitialSettingsPreset(preset: Record<string, unknown>): void {
     "showAssistantRunFooter",
     "pinnedDashboardEnabled",
     "showMainKeyboard",
+    "showQueuedPromptEcho",
     "showBackgroundSessionNotifications",
     "responseStreamingMode",
     "sendDiffFileAttachments",
@@ -494,6 +508,10 @@ function applyInitialSettingsPreset(preset: Record<string, unknown>): void {
           break;
         case "showMainKeyboard":
           if (currentSettings.showMainKeyboard === undefined) currentSettings.showMainKeyboard = value;
+          break;
+        case "showQueuedPromptEcho":
+          if (currentSettings.showQueuedPromptEcho === undefined)
+            currentSettings.showQueuedPromptEcho = value;
           break;
         case "showBackgroundSessionNotifications":
           if (currentSettings.showBackgroundSessionNotifications === undefined)

@@ -196,6 +196,7 @@ export const id: I18nDictionary = {
   "settings.diff_files.label": "File diff",
   "settings.assistant_footer.label": "Tampilkan footer asisten",
   "assistant.footer.interrupted": "interrupted",
+  "settings.queued_echo.label": "Show queued message",
   "settings.main_keyboard.label": "Show bottom menu",
   "settings.pin_session_dashboard.label": "Sematkan dasbor sesi",
   "settings.background_notifications.label": "Notifikasi dari sesi lain",

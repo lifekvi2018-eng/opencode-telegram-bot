@@ -190,6 +190,7 @@ export const tr: I18nDictionary = {
   "settings.diff_files.label": "Diff dosyaları",
   "settings.assistant_footer.label": "Asistan alt bilgisi",
   "assistant.footer.interrupted": "interrupted",
+  "settings.queued_echo.label": "Show queued message",
   "settings.main_keyboard.label": "Show bottom menu",
   "settings.pin_session_dashboard.label": "Oturum panosunu sabitle",
   "settings.background_notifications.label": "Diğer oturumlardan bildirimler",

@@ -14,7 +14,10 @@ import {
 } from "../../app/services/prompt-inbox-service.js";
 import { isForegroundBusy } from "../../app/services/run-control-service.js";
 import { getCurrentSession } from "../../app/services/session-service.js";
-import { getPromptQueueMode } from "../../app/stores/settings-store.js";
+import {
+  getPromptQueueMode,
+  getShowQueuedPromptEcho,
+} from "../../app/stores/settings-store.js";
 import { t } from "../../i18n/index.js";
 import { opencodeServerVersion } from "../../opencode/client.js";
 import { logger } from "../../utils/logger.js";
@@ -309,7 +312,9 @@ export async function dispatchNextQueuedPrompt(): Promise<void> {
     const ctx = queuedPromptContext;
     const deps = promptDeps;
 
-    const notification = buildExternalUserInputNotification(item.displayText);
+    const notification = getShowQueuedPromptEcho()
+      ? buildExternalUserInputNotification(item.displayText)
+      : null;
     if (notification && ctx.chat) {
       try {
         const keyboard = deps.keyboardManager.getKeyboard();

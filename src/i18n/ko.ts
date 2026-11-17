@@ -196,6 +196,7 @@ export const ko: I18nDictionary = {
   "settings.diff_files.label": "Diff 파일",
   "settings.assistant_footer.label": "어시스턴트 푸터",
   "assistant.footer.interrupted": "interrupted",
+  "settings.queued_echo.label": "Show queued message",
   "settings.main_keyboard.label": "Show bottom menu",
   "settings.pin_session_dashboard.label": "세션 대시보드 고정",
   "settings.background_notifications.label": "다른 세션의 알림",
