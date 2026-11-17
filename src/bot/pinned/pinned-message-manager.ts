@@ -60,6 +60,8 @@ export class PinnedMessageManager {
     this.goalLine = read;
   }
 
+  private lastUsageFetchAt = 0;
+
   private api: Api | null = null;
   private chatId: number | null = null;
   private state: PinnedMessageState = {
@@ -934,6 +936,16 @@ export class PinnedMessageManager {
       : undefined;
   }
 
+  /** Refreshes the allowance at most once every 15 seconds, on any dashboard render. */
+  private async refreshUsageLimitsThrottled(): Promise<void> {
+    const now = Date.now();
+    if (now - this.lastUsageFetchAt < 15_000) {
+      return;
+    }
+    this.lastUsageFetchAt = now;
+    await this.refreshUsageLimits();
+  }
+
   /**
    * Fetch context limit from current model configuration
    */
@@ -1241,6 +1253,8 @@ export class PinnedMessageManager {
     if (!this.api || !this.chatId || !this.state.messageId || !this.state.sessionId) {
       return;
     }
+
+    await this.refreshUsageLimitsThrottled();
 
     this.pendingUpdate = true;
     if (forceUpdate) {

@@ -139,11 +139,17 @@ export async function fetchUsageLimits(): Promise<UsageLimits | null> {
       signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
     });
     if (!response.ok) {
+      console.warn(`[UsageLimits] ${USAGE_LIMITS_ROUTE} -> HTTP ${response.status}`);
       return null;
     }
     const body = (await response.json()) as { data?: { go?: UsageLimits } };
-    return body?.data?.go ?? null;
-  } catch {
+    const go = body?.data?.go ?? null;
+    if (!go) {
+      console.warn("[UsageLimits] no go limits in the response");
+    }
+    return go;
+  } catch (error) {
+    console.warn("[UsageLimits] request failed:", error);
     return null;
   }
 }
