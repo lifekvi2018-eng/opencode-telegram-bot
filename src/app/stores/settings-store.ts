@@ -242,6 +242,19 @@ export function setPinnedDashboardEnabled(enabled: boolean): void {
   void writeSettingsFile(currentSettings);
 }
 
+/**
+ * Show the persistent bottom reply keyboard (agent / context / model / variant).
+ * Off by default: the same actions are available as /model, /agent, /context.
+ */
+export function getShowMainKeyboard(): boolean {
+  return currentSettings.showMainKeyboard ?? false;
+}
+
+export function setShowMainKeyboard(enabled: boolean): void {
+  currentSettings.showMainKeyboard = enabled;
+  void writeSettingsFile(currentSettings);
+}
+
 export function getShowBackgroundSessionNotifications(): boolean {
   return currentSettings.showBackgroundSessionNotifications ?? true;
 }
@@ -419,6 +432,7 @@ function applyInitialSettingsPreset(preset: Record<string, unknown>): void {
     "showThinkingContent",
     "showAssistantRunFooter",
     "pinnedDashboardEnabled",
+    "showMainKeyboard",
     "showBackgroundSessionNotifications",
     "responseStreamingMode",
     "sendDiffFileAttachments",
@@ -477,6 +491,9 @@ function applyInitialSettingsPreset(preset: Record<string, unknown>): void {
         case "pinnedDashboardEnabled":
           if (currentSettings.pinnedDashboardEnabled === undefined)
             currentSettings.pinnedDashboardEnabled = value;
+          break;
+        case "showMainKeyboard":
+          if (currentSettings.showMainKeyboard === undefined) currentSettings.showMainKeyboard = value;
           break;
         case "showBackgroundSessionNotifications":
           if (currentSettings.showBackgroundSessionNotifications === undefined)

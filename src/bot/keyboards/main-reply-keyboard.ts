@@ -1,4 +1,5 @@
 import { Keyboard } from "grammy";
+import { getShowMainKeyboard } from "../../app/stores/settings-store.js";
 import { getAgentButtonLabel } from "../../app/types/agent.js";
 import { formatModelForButton } from "../../app/types/model.js";
 import type { ModelInfo } from "../../app/types/model.js";
@@ -46,6 +47,15 @@ export function createMainKeyboard(
   goalLabels: string[] = [],
 ): Keyboard {
   const keyboard = new Keyboard();
+
+  // Feature (Аня, 17.11.2026): the bottom reply keyboard is optional.
+  // Off by default — /model, /agent, /context and /settings do the same job.
+  if (!getShowMainKeyboard()) {
+    // Telegram's own "hide the custom keyboard" markup; grammy types only cover
+    // the builder class here, but reply_markup accepts this object as-is.
+    return { remove_keyboard: true } as unknown as Keyboard;
+  }
+
   const agentText = getAgentButtonLabel(currentAgent);
 
   // Format model with compact provider/model text and icon

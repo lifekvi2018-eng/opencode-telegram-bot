@@ -180,6 +180,7 @@ export const en = {
   "settings.diff_files.label": "Diff files",
   "settings.assistant_footer.label": "Assistant footer",
   "assistant.footer.interrupted": "interrupted",
+  "settings.main_keyboard.label": "Show bottom menu",
   "settings.pin_session_dashboard.label": "Pin session dashboard",
   "settings.background_notifications.label": "Notifications from other sessions",
   "settings.tts.label": "Audio replies",

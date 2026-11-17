@@ -189,6 +189,7 @@ export const ar: I18nDictionary = {
   "settings.diff_files.label": "ملفات diff",
   "settings.assistant_footer.label": "تذييل الرد",
   "assistant.footer.interrupted": "interrupted",
+  "settings.main_keyboard.label": "Show bottom menu",
   "settings.pin_session_dashboard.label": "تثبيت لوحة معلومات الجلسة",
   "settings.background_notifications.label": "إشعارات من جلسات أخرى",
   "settings.tts.label": "الردود الصوتية",

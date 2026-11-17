@@ -176,6 +176,7 @@ export const zh: I18nDictionary = {
   "settings.diff_files.label": "Diff 文件",
   "settings.assistant_footer.label": "回复页脚",
   "assistant.footer.interrupted": "interrupted",
+  "settings.main_keyboard.label": "Show bottom menu",
   "settings.pin_session_dashboard.label": "置顶会话仪表盘",
   "settings.background_notifications.label": "其他会话的通知",
   "settings.tts.label": "语音回复",

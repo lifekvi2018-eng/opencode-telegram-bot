@@ -195,6 +195,7 @@ export const pt: I18nDictionary = {
   "settings.diff_files.label": "Arquivos de diff",
   "settings.assistant_footer.label": "Rodapé do assistente",
   "assistant.footer.interrupted": "interrupted",
+  "settings.main_keyboard.label": "Show bottom menu",
   "settings.pin_session_dashboard.label": "Fixar o painel da sessão",
   "settings.background_notifications.label": "Notificações de outras sessões",
   "settings.tts.label": "Respostas em áudio",

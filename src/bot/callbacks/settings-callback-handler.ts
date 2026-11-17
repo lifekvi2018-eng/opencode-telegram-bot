@@ -8,6 +8,7 @@ import {
   getResponseStreamingMode,
   getSendDiffFileAttachments,
   getPinnedDashboardEnabled,
+  getShowMainKeyboard,
   getShowAssistantRunFooter,
   getShowBackgroundSessionNotifications,
   getShowThinkingContent,
@@ -15,6 +16,7 @@ import {
   setCompactOutputMode,
   setDeleteCompactProgressOnFinish,
   setPinnedDashboardEnabled,
+  setShowMainKeyboard,
   setPromptQueueMode,
   setShowBackgroundSessionNotifications,
   setResponseStreamingMode,
@@ -39,6 +41,7 @@ import {
   SETTINGS_COMPACT_OUTPUT_CALLBACK,
   SETTINGS_DELETE_PROGRESS_ON_FINISH_CALLBACK,
   SETTINGS_DIFF_FILES_CALLBACK,
+  SETTINGS_MAIN_KEYBOARD_CALLBACK,
   SETTINGS_PIN_SESSION_DASHBOARD_CALLBACK,
   SETTINGS_PROMPT_QUEUE_CALLBACK,
   SETTINGS_RESPONSE_STREAMING_CALLBACK,
@@ -87,7 +90,10 @@ function getNextResponseStreamingMode(mode: ResponseStreamingMode): ResponseStre
   return mode === "edit" ? "draft" : "edit";
 }
 
-export type SettingsCallbackDeps = Pick<AppContainer, "interactionManager" | "pinnedMessageManager">;
+export type SettingsCallbackDeps = Pick<
+  AppContainer,
+  "interactionManager" | "pinnedMessageManager" | "keyboardManager"
+>;
 
 export async function handleSettingsCallback(
   ctx: Context,
@@ -189,6 +195,22 @@ export async function handleSettingsCallback(
           taskName: "settings.refreshPinnedDashboard",
           task: () => deps.pinnedMessageManager.refreshSessionValues(),
         });
+      }
+      const { text, keyboard } = buildSettingsMenuView();
+      await ctx.answerCallbackQuery({ text: t("settings.saved") });
+      await ctx.editMessageText(text, {
+        reply_markup: appendInlineMenuCancelButton(keyboard, "settings"),
+      });
+      return true;
+    }
+
+    if (callbackData === SETTINGS_MAIN_KEYBOARD_CALLBACK) {
+      const nextEnabled = !getShowMainKeyboard();
+      setShowMainKeyboard(nextEnabled);
+      const chatId = ctx.chat?.id ?? ctx.callbackQuery?.message?.chat?.id;
+      if (ctx.api && chatId !== undefined) {
+        deps.keyboardManager.initialize(ctx.api, chatId);
+        await deps.keyboardManager.sendKeyboardUpdate(chatId, true);
       }
       const { text, keyboard } = buildSettingsMenuView();
       await ctx.answerCallbackQuery({ text: t("settings.saved") });
