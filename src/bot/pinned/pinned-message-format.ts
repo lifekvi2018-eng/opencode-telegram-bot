@@ -62,29 +62,35 @@ export function formatResetLeft(resetsAt: number, now: number = Date.now()): str
   return restHours > 0 ? `${days}д ${restHours}ч` : `${days}д`;
 }
 
-export function formatUsageLimitLines(
+const LIMIT_BAR_BLOCKS = 7;
+const LIMIT_BAR_FULL = "🟩";
+const LIMIT_BAR_EMPTY = "⬜";
+
+function formatLimitBar(percent: number): string {
+  const clamped = Math.max(0, Math.min(100, percent));
+  const filled = Math.round((clamped / 100) * LIMIT_BAR_BLOCKS);
+  return LIMIT_BAR_FULL.repeat(filled) + LIMIT_BAR_EMPTY.repeat(LIMIT_BAR_BLOCKS - filled);
+}
+
+/**
+ * One line at the very top of the pinned dashboard: the 5-hour allowance as a bar
+ * with its percentage and the time left, then the weekly percentage.
+ */
+export function formatUsageLimitsLine(
   state: {
     usageRolling?: { percent: number; resetsAt: number } | undefined;
     usageWeekly?: { percent: number; resetsAt: number } | undefined;
   },
   now: number = Date.now(),
-): string[] {
-  const lines: string[] = [];
-  if (state.usageRolling) {
-    lines.push(
-      t("pinned.line.limit_rolling", {
-        percent: state.usageRolling.percent,
-        left: formatResetLeft(state.usageRolling.resetsAt, now),
-      }),
-    );
+): string | null {
+  if (!state.usageRolling) {
+    return null;
   }
-  if (state.usageWeekly) {
-    lines.push(
-      t("pinned.line.limit_weekly", {
-        percent: state.usageWeekly.percent,
-        left: formatResetLeft(state.usageWeekly.resetsAt, now),
-      }),
-    );
-  }
-  return lines;
+
+  return t("pinned.line.limits", {
+    bar: formatLimitBar(state.usageRolling.percent),
+    percent: state.usageRolling.percent,
+    left: formatResetLeft(state.usageRolling.resetsAt, now),
+    week: state.usageWeekly?.percent ?? 0,
+  });
 }

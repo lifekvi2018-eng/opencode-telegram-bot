@@ -496,6 +496,7 @@ export const it: I18nDictionary = {
   "pinned.attach.status.idle": "attivo, inattivo",
   "pinned.attach.status.busy": "attivo, occupato",
   "pinned.line.context": "Contesto: {used} / {limit} ({percent}%)",
+  "pinned.line.limits": "5h {bar} {percent}% · resets in {left} · week {week}%",
   "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
   "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "Costo: {cost} spesi",

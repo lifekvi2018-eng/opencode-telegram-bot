@@ -493,6 +493,7 @@ export const ko: I18nDictionary = {
   "pinned.attach.status.idle": "활성, 대기 중",
   "pinned.attach.status.busy": "활성, 작업 중",
   "pinned.line.context": "컨텍스트: {used} / {limit} ({percent}%)",
+  "pinned.line.limits": "5h {bar} {percent}% · resets in {left} · week {week}%",
   "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
   "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "비용: {cost} 사용",

@@ -451,6 +451,7 @@ export const zh: I18nDictionary = {
   "pinned.attach.status.idle": "active, idle",
   "pinned.attach.status.busy": "active, busy",
   "pinned.line.context": "上下文: {used} / {limit} ({percent}%)",
+  "pinned.line.limits": "5h {bar} {percent}% · resets in {left} · week {week}%",
   "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
   "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "费用: {cost}",

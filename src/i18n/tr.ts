@@ -486,6 +486,7 @@ export const tr: I18nDictionary = {
   "pinned.attach.status.idle": "etkin, boşta",
   "pinned.attach.status.busy": "etkin, meşgul",
   "pinned.line.context": "Bağlam: {used} / {limit} ({percent}%)",
+  "pinned.line.limits": "5h {bar} {percent}% · resets in {left} · week {week}%",
   "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
   "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "Maliyet: {cost} harcandı",

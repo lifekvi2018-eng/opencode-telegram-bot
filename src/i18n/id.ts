@@ -486,6 +486,7 @@ export const id: I18nDictionary = {
   "pinned.attach.status.idle": "aktif, menganggur",
   "pinned.attach.status.busy": "aktif, sibuk",
   "pinned.line.context": "Konteks: {used} / {limit} ({percent}%)",
+  "pinned.line.limits": "5h {bar} {percent}% · resets in {left} · week {week}%",
   "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
   "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "Biaya terpakai: {cost}",

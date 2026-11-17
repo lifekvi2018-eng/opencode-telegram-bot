@@ -474,6 +474,7 @@ export const ar: I18nDictionary = {
   "pinned.attach.status.idle": "نشط، خامل",
   "pinned.attach.status.busy": "نشط، مشغول",
   "pinned.line.context": "السياق: {used} / {limit} ({percent}%)",
+  "pinned.line.limits": "5h {bar} {percent}% · resets in {left} · week {week}%",
   "pinned.line.limit_rolling": "⏳ 5 hours: {percent}% · resets in {left}",
   "pinned.line.limit_weekly": "📅 Week: {percent}% · resets in {left}",
   "pinned.line.cost": "التكلفة: تم إنفاق {cost}",

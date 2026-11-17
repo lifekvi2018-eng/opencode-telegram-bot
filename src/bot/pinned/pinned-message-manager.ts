@@ -24,7 +24,7 @@ import {
   formatContextLine,
   formatCostLine,
   formatModelDisplayName,
-  formatUsageLimitLines,
+  formatUsageLimitsLine,
 } from "./pinned-message-format.js";
 import { getSessionStreamThrottleMs } from "../streaming/stream-throttle.js";
 
@@ -1031,7 +1031,9 @@ export class PinnedMessageManager {
       : this.state.projectPath;
 
     const goalLine = this.goalLine();
+    const usageLine = formatUsageLimitsLine(this.state);
     const lines = [
+      ...(usageLine ? [usageLine] : []),
       `${this.state.sessionTitle}`,
       ...(goalLine ? [goalLine] : []),
       t("pinned.line.project", { project: projectDisplayName }),
@@ -1044,8 +1046,6 @@ export class PinnedMessageManager {
     lines.push(t("pinned.line.model", { model: modelName }));
 
     lines.push(formatContextLine(this.state.tokensUsed, this.state.tokensLimit));
-
-    lines.push(...formatUsageLimitLines(this.state));
 
     if (this.state.cost !== undefined && this.state.cost !== null) {
       lines.push(formatCostLine(this.state.cost));
