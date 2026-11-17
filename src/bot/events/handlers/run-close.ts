@@ -1,5 +1,6 @@
 import type { AssistantRunInfo } from "../../../app/managers/assistant-run-state-manager.js";
 import { getStoredModel } from "../../../app/services/model-selection-service.js";
+import { isForegroundBusy } from "../../../app/services/run-control-service.js";
 import { getDeleteCompactProgressOnFinish } from "../../../app/stores/settings-store.js";
 import { getCurrentSession } from "../../../app/services/session-service.js";
 import { opencodeClient } from "../../../opencode/client.js";
@@ -9,7 +10,9 @@ import type { TelegramDestination } from "../telegram-event-delivery.js";
 import type { EventHandlerDeps } from "./handler-context.js";
 import { consumePendingCompact } from "../../handlers/compact-with-journal.js";
 
-type RunCloseDeps = EventHandlerDeps<"keyboardManager" | "pinnedMessageManager">;
+type RunCloseDeps = EventHandlerDeps<
+  "keyboardManager" | "pinnedMessageManager" | "foregroundSessionState" | "attachManager"
+>;
 
 /**
  * Closes a foreground run in the chat: flushes its tool output and finalizes the
@@ -36,15 +39,26 @@ export async function closeForegroundRun(
 
   // `/compact`: the journal step has just finished, so the context can be compacted now.
   if (consumePendingCompact(sessionId)) {
-    await compactAfterJournal(runtime, sessionId, destination);
+    await compactAfterJournal(deps, sessionId, destination);
+  }
+}
+
+/** Waits until the session is really free again, so "done" is not said too early. */
+async function waitForIdle(deps: RunCloseDeps, attempts = 40, delayMs = 500): Promise<void> {
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    if (!isForegroundBusy(deps)) {
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
 }
 
 async function compactAfterJournal(
-  runtime: RunCloseDeps["runtime"],
+  deps: RunCloseDeps,
   sessionId: string,
   destination: TelegramDestination,
 ): Promise<void> {
+  const { runtime } = deps;
   const session = getCurrentSession();
   if (!session || session.id !== sessionId) {
     return;
@@ -64,6 +78,7 @@ async function compactAfterJournal(
     return;
   }
 
+  await waitForIdle(deps);
   logger.info(`[Compact] Session compacted after the journal step: ${sessionId}`);
   await runtime.delivery.sendText(destination, t("compact.command.done"));
 }
