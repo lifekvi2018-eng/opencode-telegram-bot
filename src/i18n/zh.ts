@@ -96,6 +96,7 @@ export const zh: I18nDictionary = {
   "progress.compact.waiting_permission": "🔐 等待权限...",
   "progress.compact.retrying": "🔁 正在重试...",
   "progress.stall.notice": "⏳ Running for {minutes} min: {activity}\nIf this is a hang, /abort stops it.",
+  "progress.subagent.ping": "🤖 The helper has been silent for {minutes} min. The card shows whether it works.",
   "progress.compact.task": "🤖 任务运行中",
   "progress.compact.count.commands": "命令：{count}",
   "progress.compact.count.edits": "编辑：{count}",

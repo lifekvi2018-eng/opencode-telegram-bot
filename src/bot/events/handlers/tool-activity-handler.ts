@@ -241,6 +241,10 @@ async function renderSubagentCards(
 /** A single call that runs this long is treated as hanging, not as work (Аня, 18.11.2026). */
 const STALL_NOTICE_MS = 5 * 60 * 1000;
 
+/** A helper that reports nothing for this long is announced once (Аня, 18.11.2026). */
+const SUBAGENT_SILENCE_MS = 15 * 60 * 1000;
+const SUBAGENT_SILENCE_CHECK_MS = 60 * 1000;
+
 /** Calls already reported as hanging, so the notice is sent once per call. */
 const stallNotifiedCalls = new Set<string>();
 
@@ -363,6 +367,9 @@ async function refreshSubagentCards(
 /** Tool lines, live timers, subagent cards, tool files and compact activity. */
 export function registerToolActivityHandlers(deps: ToolActivityDeps): void {
   const { runtime, policy, summaryAggregator } = deps;
+
+  /** The session whose helper cards this chat shows; kept for the silence check. */
+  let followedSessionId: string | null = null;
 
   runtime.setRunningToolHooks({
     onTick: (tick) => handleRunningToolTick(deps, tick),
@@ -543,6 +550,7 @@ export function registerToolActivityHandlers(deps: ToolActivityDeps): void {
   });
 
   summaryAggregator.setOnSubagent(async (sessionId, subagents) => {
+    followedSessionId = sessionId;
     if (!policy.getDestination(sessionId)) {
       return;
     }
@@ -567,6 +575,47 @@ export function registerToolActivityHandlers(deps: ToolActivityDeps): void {
       logger.error("Failed to render subagent activity for Telegram:", err);
     }
   });
+
+  // A helper that stops reporting is paged once, so Аня is not left guessing (18.11.2026).
+  const pingedSilentSubagents = new Set<string>();
+  const subagentSilenceTimer = setInterval(() => {
+    if (!followedSessionId) {
+      return;
+    }
+
+    const subagents = runtime.getSubagentSnapshot(followedSessionId);
+    const destination = policy.getDestination(followedSessionId);
+    if (!subagents || !destination) {
+      return;
+    }
+
+    for (const subagent of subagents) {
+      if (subagent.status !== "pending" && subagent.status !== "running") {
+        continue;
+      }
+
+      const silentMs = Date.now() - subagent.updatedAt;
+      if (silentMs < SUBAGENT_SILENCE_MS) {
+        continue;
+      }
+
+      const key = `${followedSessionId}:${subagent.cardId}`;
+      if (pingedSilentSubagents.has(key)) {
+        continue;
+      }
+
+      pingedSilentSubagents.add(key);
+      void runtime.delivery
+        .sendText(
+          destination,
+          t("progress.subagent.ping", { minutes: Math.floor(silentMs / 60000) }),
+        )
+        .catch((error) => {
+          logger.error("[ToolActivity] Failed to send the silent-helper notice:", error);
+        });
+    }
+  }, SUBAGENT_SILENCE_CHECK_MS);
+  subagentSilenceTimer.unref?.();
 
   summaryAggregator.setOnToolFile(async (fileInfo) => {
     if (!policy.getDestination(fileInfo.sessionId)) {

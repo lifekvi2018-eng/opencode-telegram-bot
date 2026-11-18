@@ -109,6 +109,7 @@ export const id: I18nDictionary = {
   "progress.compact.waiting_permission": "🔐 Menunggu izin...",
   "progress.compact.retrying": "🔁 Mencoba lagi...",
   "progress.stall.notice": "⏳ Running for {minutes} min: {activity}\nIf this is a hang, /abort stops it.",
+  "progress.subagent.ping": "🤖 The helper has been silent for {minutes} min. The card shows whether it works.",
   "progress.compact.task": "🤖 Menjalankan Tugas",
   "progress.compact.count.commands": "perintah: {count}",
   "progress.compact.count.edits": "suntingan: {count}",

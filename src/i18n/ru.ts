@@ -1,4 +1,4 @@
-﻿import type { I18nDictionary } from "./en.js";
+import type { I18nDictionary } from "./en.js";
 
 export const ru: I18nDictionary = {
   "assistant.image.unavailable": "Изображение недоступно: {name}",
@@ -93,6 +93,7 @@ export const ru: I18nDictionary = {
   "progress.compact.waiting_permission": "🔐 Жду разрешение...",
   "progress.compact.retrying": "🔁 Повторяю запрос...",
   "progress.stall.notice": "⏳ Висит уже {minutes} мин: {activity}\nЕсли это ошибка — /abort остановит.",
+  "progress.subagent.ping": "🤖 Помощник молчит уже {minutes} мин. Работает или завис — видно по карточке.",
   "progress.compact.task": "🤖 Выполняю задачу",
   "progress.compact.count.commands": "команды: {count}",
   "progress.compact.count.edits": "правки: {count}",

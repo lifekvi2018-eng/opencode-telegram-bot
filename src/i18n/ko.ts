@@ -110,6 +110,7 @@ export const ko: I18nDictionary = {
   "progress.compact.waiting_permission": "🔐 권한 승인을 기다리는 중...",
   "progress.compact.retrying": "🔁 다시 시도하는 중...",
   "progress.stall.notice": "⏳ Running for {minutes} min: {activity}\nIf this is a hang, /abort stops it.",
+  "progress.subagent.ping": "🤖 The helper has been silent for {minutes} min. The card shows whether it works.",
   "progress.compact.task": "🤖 작업 실행 중",
   "progress.compact.count.commands": "명령: {count}",
   "progress.compact.count.edits": "편집: {count}",

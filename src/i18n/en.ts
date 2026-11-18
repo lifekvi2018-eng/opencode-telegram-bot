@@ -1,4 +1,4 @@
-﻿export const en = {
+export const en = {
   "assistant.image.unavailable": "Image unavailable: {name}",
   "assistant.image.unsupported": "Unsupported image format: {name}",
   "assistant.image.too_large": "Image exceeds Telegram photo limits: {name}",
@@ -94,6 +94,7 @@
   "progress.compact.waiting_permission": "🔐 Waiting for permission...",
   "progress.compact.retrying": "🔁 Retrying...",
   "progress.stall.notice": "⏳ Running for {minutes} min: {activity}\nIf this is a hang, /abort stops it.",
+  "progress.subagent.ping": "🤖 The helper has been silent for {minutes} min. The card shows whether it works.",
   "progress.compact.task": "🤖 Running Task",
   "progress.compact.count.commands": "commands: {count}",
   "progress.compact.count.edits": "edits: {count}",
