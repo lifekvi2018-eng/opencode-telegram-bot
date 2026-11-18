@@ -104,6 +104,7 @@ export const it: I18nDictionary = {
   "progress.compact.waiting_question": "❓ In attesa della tua risposta...",
   "progress.compact.waiting_permission": "🔐 In attesa del permesso...",
   "progress.compact.retrying": "🔁 Nuovo tentativo...",
+  "progress.stall.notice": "⏳ Running for {minutes} min: {activity}\nIf this is a hang, /abort stops it.",
   "progress.compact.task": "🤖 Attività in esecuzione",
   "progress.compact.count.commands": "comandi: {count}",
   "progress.compact.count.edits": "modifiche: {count}",

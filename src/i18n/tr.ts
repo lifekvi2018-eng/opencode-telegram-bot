@@ -101,6 +101,7 @@ export const tr: I18nDictionary = {
   "progress.compact.waiting_question": "❓ Yanıtınız bekleniyor...",
   "progress.compact.waiting_permission": "🔐 İzin bekleniyor...",
   "progress.compact.retrying": "🔁 Yeniden deneniyor...",
+  "progress.stall.notice": "⏳ Running for {minutes} min: {activity}\nIf this is a hang, /abort stops it.",
   "progress.compact.task": "🤖 Görev çalışıyor",
   "progress.compact.count.commands": "komutlar: {count}",
   "progress.compact.count.edits": "düzenlemeler: {count}",

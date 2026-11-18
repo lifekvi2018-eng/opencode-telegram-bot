@@ -1,4 +1,5 @@
 import { logger } from "../../../utils/logger.js";
+import { t } from "../../../i18n/index.js";
 import {
   outlivesParentTurn,
   type SubagentInfo,
@@ -237,6 +238,45 @@ async function renderSubagentCards(
   }
 }
 
+/** A single call that runs this long is treated as hanging, not as work (Аня, 18.11.2026). */
+const STALL_NOTICE_MS = 5 * 60 * 1000;
+
+/** Calls already reported as hanging, so the notice is sent once per call. */
+const stallNotifiedCalls = new Set<string>();
+
+/** Tells Аня that one call is hanging, so she does not wait in silence. */
+function notifyStalledCall(
+  deps: EventHandlerBase,
+  tick: RunningToolTick,
+  toolInfo: ToolInfo | null,
+): void {
+  if (tick.isFinal) {
+    stallNotifiedCalls.delete(tick.callId);
+    return;
+  }
+
+  if (tick.elapsedMs < STALL_NOTICE_MS || stallNotifiedCalls.has(tick.callId)) {
+    return;
+  }
+
+  const destination = deps.policy.getDestination(tick.sessionId);
+  if (!destination) {
+    return;
+  }
+
+  stallNotifiedCalls.add(tick.callId);
+  const activity = toolInfo ? getCompactToolActivity(toolInfo) : "";
+  const minutes = Math.floor(tick.elapsedMs / 60000);
+  logger.info(
+    `[ToolActivity] Call looks stuck: callId=${tick.callId}, minutes=${minutes}, activity=${activity}`,
+  );
+  void deps.runtime.delivery
+    .sendText(destination, t("progress.stall.notice", { minutes, activity }))
+    .catch((error) => {
+      logger.error("[ToolActivity] Failed to send the stuck-call notice:", error);
+    });
+}
+
 function handleRunningToolTick(deps: EventHandlerBase, tick: RunningToolTick): void {
   const { runtime, policy } = deps;
   if (!policy.isForegroundSession(tick.sessionId)) {
@@ -246,6 +286,8 @@ function handleRunningToolTick(deps: EventHandlerBase, tick: RunningToolTick): v
   }
 
   const elapsed = formatElapsed(tick);
+
+  notifyStalledCall(deps, tick, runtime.getRunningToolInfo(tick.sessionId, tick.callId) ?? null);
 
   if (isCompactProgressMode()) {
     if (runtime.runningToolTracker.isBackground(tick.callId)) {

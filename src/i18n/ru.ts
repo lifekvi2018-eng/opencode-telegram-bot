@@ -92,6 +92,7 @@ export const ru: I18nDictionary = {
   "progress.compact.waiting_question": "❓ Жду ваш ответ...",
   "progress.compact.waiting_permission": "🔐 Жду разрешение...",
   "progress.compact.retrying": "🔁 Повторяю запрос...",
+  "progress.stall.notice": "⏳ Висит уже {minutes} мин: {activity}\nЕсли это ошибка — /abort остановит.",
   "progress.compact.task": "🤖 Выполняю задачу",
   "progress.compact.count.commands": "команды: {count}",
   "progress.compact.count.edits": "правки: {count}",

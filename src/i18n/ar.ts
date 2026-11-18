@@ -104,6 +104,7 @@ export const ar: I18nDictionary = {
   "progress.compact.waiting_question": "❓ في انتظار إجابتك...",
   "progress.compact.waiting_permission": "🔐 في انتظار الإذن...",
   "progress.compact.retrying": "🔁 جارٍ إعادة المحاولة...",
+  "progress.stall.notice": "⏳ Running for {minutes} min: {activity}\nIf this is a hang, /abort stops it.",
   "progress.compact.task": "🤖 المهمة قيد التشغيل",
   "progress.compact.count.commands": "الأوامر: {count}",
   "progress.compact.count.edits": "التعديلات: {count}",

@@ -95,6 +95,7 @@ export const zh: I18nDictionary = {
   "progress.compact.waiting_question": "❓ 等待你的回答...",
   "progress.compact.waiting_permission": "🔐 等待权限...",
   "progress.compact.retrying": "🔁 正在重试...",
+  "progress.stall.notice": "⏳ Running for {minutes} min: {activity}\nIf this is a hang, /abort stops it.",
   "progress.compact.task": "🤖 任务运行中",
   "progress.compact.count.commands": "命令：{count}",
   "progress.compact.count.edits": "编辑：{count}",

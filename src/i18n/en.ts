@@ -93,6 +93,7 @@
   "progress.compact.waiting_question": "❓ Waiting for your answer...",
   "progress.compact.waiting_permission": "🔐 Waiting for permission...",
   "progress.compact.retrying": "🔁 Retrying...",
+  "progress.stall.notice": "⏳ Running for {minutes} min: {activity}\nIf this is a hang, /abort stops it.",
   "progress.compact.task": "🤖 Running Task",
   "progress.compact.count.commands": "commands: {count}",
   "progress.compact.count.edits": "edits: {count}",
