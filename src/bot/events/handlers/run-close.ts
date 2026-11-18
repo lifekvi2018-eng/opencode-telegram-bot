@@ -11,8 +11,28 @@ import type { EventHandlerDeps } from "./handler-context.js";
 import { consumePendingCompact } from "../../handlers/compact-with-journal.js";
 
 type RunCloseDeps = EventHandlerDeps<
-  "keyboardManager" | "pinnedMessageManager" | "foregroundSessionState" | "attachManager"
+  | "keyboardManager"
+  | "pinnedMessageManager"
+  | "foregroundSessionState"
+  | "attachManager"
+  | "interactionManager"
 >;
+
+/** An inline menu open for longer than this when a run ends was left over from that run. */
+const STALE_INLINE_MENU_MS = 60 * 1000;
+
+/**
+ * Closes a menu left over from the run that just ended, so it does not block the next
+ * message (Аня, 18.11.2026). A menu opened a moment ago stays: it is in use.
+ */
+function clearStaleInlineMenu(deps: RunCloseDeps): void {
+  const state = deps.interactionManager.getSnapshot();
+  if (state?.kind !== "inline" || Date.now() - state.createdAt < STALE_INLINE_MENU_MS) {
+    return;
+  }
+
+  deps.interactionManager.clear("run_finished");
+}
 
 /**
  * Closes a foreground run in the chat: flushes its tool output and finalizes the
@@ -29,6 +49,8 @@ export async function closeForegroundRun(
 ): Promise<void> {
   const { runtime } = deps;
   void completedRun;
+
+  clearStaleInlineMenu(deps);
 
   await Promise.all([
     runtime.toolMessageBatcher.flushSession(sessionId, reason),

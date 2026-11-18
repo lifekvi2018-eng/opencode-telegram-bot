@@ -187,6 +187,10 @@ export function resolveInteractionGuardDecision(
 
   if (state && interactionManager.isExpired()) {
     interactionManager.clear("expired");
+    // A menu nobody touched must not keep blocking the chat; the message goes through.
+    if (state.kind === "inline") {
+      return createAllowDecision(inputType, null, command, isBusy);
+    }
     return createBlockDecision(inputType, state, "expired", command, isBusy);
   }
 

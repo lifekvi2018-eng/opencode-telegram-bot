@@ -23,6 +23,9 @@ const INLINE_MENU_KINDS = [
 
 export type InlineMenuKind = (typeof INLINE_MENU_KINDS)[number];
 
+/** A menu left open stops blocking the chat after this long (Аня, 18.11.2026). */
+export const INLINE_MENU_TTL_MS = 2 * 60 * 1000;
+
 export type InlineMenuDeps = Pick<AppContainer, "interactionManager">;
 
 interface ActiveInlineMenuMetadata {
@@ -128,6 +131,7 @@ export async function replyWithInlineMenu(
   deps.interactionManager.start({
     kind: "inline",
     expectedInput: "callback",
+    expiresInMs: INLINE_MENU_TTL_MS,
     metadata: {
       ...options.metadata,
       menuKind: options.menuKind,

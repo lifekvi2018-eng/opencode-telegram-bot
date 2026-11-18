@@ -50,6 +50,7 @@ type AssistantResponseDeps = EventHandlerDeps<
   | "attachManager"
   | "externalUserInputSuppressionManager"
   | "foregroundSessionState"
+  | "interactionManager"
   | "keyboardManager"
   | "pinnedMessageManager"
   | "scheduledTaskRuntime"

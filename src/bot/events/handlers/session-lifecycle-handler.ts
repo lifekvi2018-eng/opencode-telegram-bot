@@ -22,6 +22,7 @@ type SessionLifecycleDeps = EventHandlerDeps<
   | "attachManager"
   | "foregroundSessionState"
   | "goalService"
+  | "interactionManager"
   | "keyboardManager"
   | "pinnedMessageManager"
   | "scheduledTaskRuntime"
