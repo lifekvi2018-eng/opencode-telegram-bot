@@ -88,19 +88,26 @@ export class CompactProgressStreamer {
     return resolveStreamThrottleMs(this.throttleMs, sessionId);
   }
 
-  updateActivity(sessionId: string, activity: string): void {
-    const normalizedActivity = activity.trim();
-    if (!sessionId || !normalizedActivity) {
+  updateActivity(sessionId: string, _activity: string): void {
+    // Tool names, file paths and commands are noise on the card: it keeps one short word
+    // (Аня, 18.11.2026).
+    this.setStatusText(sessionId, t("progress.compact.working_header"));
+  }
+
+  /** Writes one short status word, or holds it while the card is being closed. */
+  private setStatusText(sessionId: string, text: string): void {
+    const normalized = text.trim();
+    if (!sessionId || !normalized) {
       return;
     }
 
     const held = this.heldBySession.get(sessionId);
     if (held) {
-      held.activity = normalizedActivity;
+      held.activity = normalized;
       return;
     }
 
-    this.updateActivityState(sessionId, normalizedActivity, true);
+    this.updateActivityState(sessionId, normalized, true);
   }
 
   holdForClose(sessionId: string): void {
@@ -142,11 +149,15 @@ export class CompactProgressStreamer {
   }
 
   updateThinking(sessionId: string): void {
-    this.updateActivity(sessionId, t("progress.compact.thinking"));
+    this.setStatusText(sessionId, t("progress.compact.thinking"));
   }
 
   updateResponding(sessionId: string): void {
-    this.updateActivity(sessionId, t("progress.compact.responding"));
+    this.setStatusText(sessionId, t("progress.compact.responding"));
+  }
+
+  updateRetrying(sessionId: string): void {
+    this.setStatusText(sessionId, t("progress.compact.retrying"));
   }
 
   addToolCall(sessionId: string, callId: string, counts: ToolCallCounts): void {
@@ -392,10 +403,7 @@ export class CompactProgressStreamer {
       return;
     }
 
-    state.latestText = t("progress.compact.activity", {
-      header: t("progress.compact.working_header"),
-      activity,
-    });
+    state.latestText = t("progress.compact.working_header");
     this.ensureTimer(state);
   }
 
@@ -448,10 +456,7 @@ export class CompactProgressStreamer {
       return;
     }
 
-    state.latestText = t("progress.compact.activity", {
-      header: t("progress.compact.working_header"),
-      activity: normalizedActivity,
-    });
+    state.latestText = normalizedActivity;
     this.ensureTimer(state);
   }
 

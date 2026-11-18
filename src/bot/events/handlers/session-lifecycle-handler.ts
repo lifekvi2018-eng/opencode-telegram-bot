@@ -198,7 +198,7 @@ export function registerSessionLifecycleHandlers(deps: SessionLifecycleDeps): vo
     }
 
     if (isCompactProgressMode()) {
-      runtime.compactProgressStreamer.updateActivity(sessionId, t("progress.compact.retrying"));
+      runtime.compactProgressStreamer.updateRetrying(sessionId);
       return;
     }
 
