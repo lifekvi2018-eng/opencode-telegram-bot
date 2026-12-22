@@ -1,5 +1,16 @@
 # OpenCode Telegram Bot
 
+> **Об этом форке**
+>
+> Это мой форк [`@grinev/opencode-telegram-bot`](https://github.com/grinev/opencode-telegram-bot) (на базе `v0.28.0`), доработанный с помощью OpenCode за 2 дня (23 коммита, [смотреть изменения](https://github.com/lifekvi2018-eng/opencode-telegram-bot/compare/d05a6b6...main)).
+>
+> **Что доработано:**
+> - **Интерфейс в Telegram:** скрытие нижней клавиатуры по умолчанию (переключатель в `/settings`), отдельные команды `/agent`, `/model`, `/variant`, `/context`, процент контекста в конце ответа, короткая карточка прогресса без технических путей, без технического «подвала» в плановых задачах.
+> - **Шкала лимитов в закрепе:** 5 делений по 20% с 5-часовым и недельным лимитом OpenCode Go и обновлением при каждом рендере.
+> - **Безопасный `/compact`:** сначала сохраняет итоги в `ПЕРЕДАЧА.md`, и только после успеха сжимает контекст; пишет «готово» только после реального завершения.
+> - **Надёжность:** исправлена блокировка чата зависшим inline-меню; добавлены уведомления, если вызов идёт дольше 5 минут или помощник молчит 15 минут.
+> - **Документация:** инструкция по запуску с нуля — [`ИНСТРУКЦИЯ-ДЛЯ-ДРУГА.md`](ИНСТРУКЦИЯ-ДЛЯ-ДРУГА.md).
+
 [![npm version](https://img.shields.io/npm/v/@grinev/opencode-telegram-bot)](https://www.npmjs.com/package/@grinev/opencode-telegram-bot)
 [![npm downloads](https://img.shields.io/npm/dm/@grinev/opencode-telegram-bot)](https://www.npmjs.com/package/@grinev/opencode-telegram-bot)
 [![CI](https://github.com/grinev/opencode-telegram-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/grinev/opencode-telegram-bot/actions/workflows/ci.yml)
